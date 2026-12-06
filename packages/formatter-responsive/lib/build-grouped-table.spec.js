@@ -182,6 +182,7 @@ test('buildGroupedTable: without lines column: folder row has only name and perc
     });
     
     const result = row.map(stripAnsi);
+    
     const expected = [
         'lib/a',
         '100%',

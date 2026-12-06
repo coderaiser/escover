@@ -19,10 +19,13 @@ export const calculate = (columns, linesNeeded = 0) => {
     const content = totalWidth - getFrameWidth(columnsCount) - percentColWidth;
     
     const minLinesWidth = showPercent ? FULL_HEADER_WIDTH : MIN_LINES_WIDTH;
-    const linesColWidth = showLines ? Math.max(minLinesWidth, Math.min(
-        linesNeeded,
-        Math.floor(content / 2),
-    )) : 0;
+    const linesColWidth = showLines
+        ? Math.max(minLinesWidth, Math.min(
+            linesNeeded,
+            Math.floor(content / 2),
+        ))
+        : 0;
+    
     const fileColWidth = Math.max(MIN_FILE_WIDTH, content - linesColWidth);
     
     return {
