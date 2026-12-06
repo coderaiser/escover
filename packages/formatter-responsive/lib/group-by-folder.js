@@ -3,9 +3,11 @@ export function groupByFolder(files) {
     
     for (const f of files) {
         const parts = f.filename.split('/');
-        const folder = parts.length > 1 ? parts
-            .slice(0, -1)
-            .join('/') : '';
+        const folder = parts.length > 1
+            ? parts
+                .slice(0, -1)
+                .join('/')
+            : '';
         
         const fileName = parts.at(-1);
         

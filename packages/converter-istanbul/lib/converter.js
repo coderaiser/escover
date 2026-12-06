@@ -14,7 +14,7 @@ export function fromIstanbul(coverageMap) {
             const stmt = file.statementMap[id];
             
             for (let {line} = stmt.start; line <= stmt.end.line; line++)
-                lines[line] ||= count > 0 ? 1 : 0;
+                lines[line] ||= Number(count > 0);
         }
         
         result.push({

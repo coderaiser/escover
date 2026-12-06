@@ -7,7 +7,7 @@ export const generateLcov = (files) => {
         result.push(`SF:${name}`);
         
         for (const [line, covered] of entries(lines)) {
-            const count = covered ? 1 : 0;
+            const count = Number(covered);
             result.push(`DA:${line},${count}`);
         }
         
