@@ -9,7 +9,7 @@ const FULL_HEADER_WIDTH = 18;
 // every column has 1 padding on each side and a separator, plus 1 outer border
 const getFrameWidth = (columnsCount) => columnsCount * 3 + 1;
 
-export const calculate = (columns, linesNeeded = 0) => {
+export const calculate = (columns, linesNeeded = 0, filesNeeded = Infinity) => {
     const totalWidth = (columns || 80) - SCROLL;
     const showPercent = totalWidth >= 70;
     const showLines = linesNeeded > 0;
@@ -26,7 +26,15 @@ export const calculate = (columns, linesNeeded = 0) => {
         ))
         : 0;
     
-    const fileColWidth = Math.max(MIN_FILE_WIDTH, content - linesColWidth);
+    // never grows past the available content (same ceiling as before),
+    // but shrinks to what the real paths need, so short names don't drag
+    // the percent column all the way to the right edge
+    const availableFileWidth = content - linesColWidth;
+    
+    const fileColWidth = Math.max(MIN_FILE_WIDTH, Math.min(
+        availableFileWidth,
+        filesNeeded,
+    ));
     
     return {
         showPercent,

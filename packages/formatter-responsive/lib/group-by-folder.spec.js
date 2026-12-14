@@ -1,5 +1,5 @@
 import {test} from 'supertape';
-import {groupByFolder} from './group-by-folder.js';
+import {groupByFolder, getFilesWidth} from './group-by-folder.js';
 
 test('groupByFolder: groups files by folder', (t) => {
     const result = groupByFolder([{
@@ -117,5 +117,43 @@ test('groupByFolder: handles single file: nested', (t) => {
     const group = result.get('lib/apply-types');
     
     t.equal(group.files[0].fileName, 'index.js');
+    t.end();
+});
+
+test('groupByFolder: getFilesWidth: sizes to the longest leaf file name, plus indent', (t) => {
+    const width = getFilesWidth([{
+        filename: 'a/index.js',
+    }, {
+        filename: 'b/index.js',
+    }]);
+    
+    // 'index.js'.length + 1 indent char, bigger than either 1-char folder
+    t.equal(width, 9);
+    t.end();
+});
+
+test('groupByFolder: getFilesWidth: a long folder path can need more room than any leaf name', (t) => {
+    const width = getFilesWidth([{
+        filename: 'lib/convert-commonjs-to-esm/exports/index.js',
+    }]);
+    
+    // 'lib/convert-commonjs-to-esm/exports'.length
+    t.equal(width, 35);
+    t.end();
+});
+
+test('groupByFolder: getFilesWidth: root files have no folder row to size for', (t) => {
+    const width = getFilesWidth([{
+        filename: 'index.js',
+    }]);
+    
+    t.equal(width, 9);
+    t.end();
+});
+
+test('groupByFolder: getFilesWidth: empty input is zero', (t) => {
+    const width = getFilesWidth([]);
+    
+    t.equal(width, 0);
     t.end();
 });

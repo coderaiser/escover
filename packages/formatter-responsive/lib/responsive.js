@@ -3,6 +3,7 @@ import {table} from 'table';
 import {buildGroupedTable} from './build-grouped-table.js';
 import {calculate} from './calculator.js';
 import {getLinesWidth} from './format-lines.js';
+import {getFilesWidth} from './group-by-folder.js';
 import {parseCoverageFile} from './parser.js';
 import {createTableOptions} from './table.js';
 
@@ -24,7 +25,7 @@ export default (coverageFile, overrides = {}) => {
         linesColWidth,
         percentColWidth,
         fileColWidth,
-    } = calculate(columns, getLinesWidth(files));
+    } = calculate(columns, getLinesWidth(files), getFilesWidth(files));
     
     const tableData = buildGroupedTable({
         files,

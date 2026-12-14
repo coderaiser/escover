@@ -140,3 +140,45 @@ test('escover: formatter-responsive: calculate: ensures minimum file column widt
     t.deepEqual(result, expected);
     t.end();
 });
+
+test('escover: formatter-responsive: calculate: short real names shrink the file column, pulling percent inward', (t) => {
+    const result = calculate(80, 0, 9);
+    
+    const expected = {
+        showPercent: true,
+        linesColWidth: 0,
+        percentColWidth: 7,
+        fileColWidth: 10,
+    };
+    
+    t.deepEqual(result, expected);
+    t.end();
+});
+
+test('escover: formatter-responsive: calculate: filesNeeded never grows the file column past available content', (t) => {
+    const result = calculate(80, 0, 999);
+    
+    const expected = {
+        showPercent: true,
+        linesColWidth: 0,
+        percentColWidth: 7,
+        fileColWidth: 64,
+    };
+    
+    t.deepEqual(result, expected);
+    t.end();
+});
+
+test('escover: formatter-responsive: calculate: omitting filesNeeded keeps the old full-width behavior', (t) => {
+    const result = calculate(80);
+    
+    const expected = {
+        showPercent: true,
+        linesColWidth: 0,
+        percentColWidth: 7,
+        fileColWidth: 64,
+    };
+    
+    t.deepEqual(result, expected);
+    t.end();
+});
