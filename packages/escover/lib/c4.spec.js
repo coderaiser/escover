@@ -19,9 +19,7 @@ test('escover: getFiles: global: init', (t) => {
     fileEntry.init(1, 2);
     fileEntry['🧨'](1, 2);
     
-    const result = globalThis.__fileEntries
-        .get('/global/init/hello.js')
-        .get('1:2');
+    const result = globalThis.__fileEntries.get('/global/init/hello.js').get('1:2');
     
     globalThis.__fileEntries.delete('/global/init/hello.js');
     
@@ -35,9 +33,7 @@ test('escover: getFiles: global: no fileEntry', (t) => {
     fileEntry.init(1, 2);
     fileEntry['🧨'](1, 2);
     
-    const result = globalThis.__fileEntries
-        .get('/zzz/hello.js')
-        .get('1:2');
+    const result = globalThis.__fileEntries.get('/zzz/hello.js').get('1:2');
     
     globalThis.__fileEntries.delete('/zzz/hello.js');
     
